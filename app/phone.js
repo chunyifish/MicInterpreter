@@ -9,6 +9,7 @@ const emptyCaption = document.getElementById('empty-caption')
 const secret = location.hash.slice(1)
 const states = {
   joining: ['正在連線…', '正在連線…'],
+  'choose-language': ['已連線', '請先選擇字幕與口譯語言'],
   waiting: ['已連線', '等待老師開講'],
   connecting: ['準備翻譯…', '等待老師開講'],
   ready: ['已連線', '等待老師開講'],
@@ -143,7 +144,7 @@ function handleMessage(data) {
 }
 
 function chooseLanguage() {
-  if (socket?.readyState !== WebSocket.OPEN) return
+  if (socket?.readyState !== WebSocket.OPEN || !languagePicker.value) return
   waitingForSelection = true
   paragraph = undefined
   resetPlayback()
@@ -182,8 +183,12 @@ function connect() {
 
 languagePicker.addEventListener('change', chooseLanguage)
 fetch('/languages.json').then((response) => response.json()).then((languages) => {
-  for (const [code, label] of Object.entries(languages)) languagePicker.add(new Option(label, code))
-}).catch(() => { /* The default continues to follow the teacher. */ })
+  const nativeNames = { en: 'English', ja: '日本語', vi: 'Tiếng Việt', th: 'ภาษาไทย' }
+  for (const [code, label] of Object.entries(languages)) {
+    const nativeName = nativeNames[code]
+    languagePicker.add(new Option(nativeName ? `${label} · ${nativeName}` : label, code))
+  }
+}).catch(() => { hint.textContent = '無法載入語言選單，請重新整理頁面。' })
 
 button.addEventListener('click', async () => {
   if (state === 'disconnected') {

@@ -230,11 +230,16 @@ app.whenReady().then(async () => {
     assert.deepEqual(await phone.webContents.executeJavaScript(
       "Array.from(document.getElementById('listen-language').options, option => option.value).filter(Boolean)",
     ), expectedLanguages)
-    await waitFor(phone, "document.getElementById('empty-caption').textContent === '等待老師開講'")
+    assert(await phone.webContents.executeJavaScript(
+      "document.querySelector('#listen-language option[value=vi]').textContent.includes('Tiếng Việt')",
+    ))
+    await waitFor(phone, "document.getElementById('empty-caption').textContent === '請先選擇字幕與口譯語言'")
+    assert(await phone.webContents.executeJavaScript("!document.getElementById('listen-language').value && document.getElementById('listen').disabled"))
     assert(await phone.webContents.executeJavaScript('document.documentElement.scrollWidth === innerWidth'))
     await choosePhoneLanguage(phone, 'ja')
     assert(!socket, 'Selecting a language before class must not start a paid stream.')
-    await choosePhoneLanguage(phone, '')
+    await choosePhoneLanguage(phone, 'zh-Hant')
+    await waitFor(phone, "document.getElementById('empty-caption').textContent === '等待老師開講'")
     console.log(`PASS: Phone link verified before microphone or translation in ${Date.now() - openedAt} ms`)
   }
   await window.webContents.executeJavaScript(`
@@ -374,6 +379,7 @@ app.whenReady().then(async () => {
     serverContent: { outputTranscription: { text: '切換前的字幕。', finished: true } },
   }) })
   await waitFor(overlay, "document.getElementById('target').textContent === '切換前的字幕。'")
+  await choosePhoneLanguage(phone, 'ja')
   window.minimize()
   await languageButton.webContents.executeJavaScript(`
     const language = document.getElementById('floating-language')
@@ -408,6 +414,7 @@ app.whenReady().then(async () => {
   assert.equal(await window.webContents.executeJavaScript("document.getElementById('language').value"), 'ja')
   if (phone) await waitFor(phone, "testPhoneAudio === 2 && document.getElementById('captions').textContent === 'こんにちは。'")
   const japaneseSocket = socket
+  await choosePhoneLanguage(phone, 'en')
   await languageButton.webContents.executeJavaScript(`
     (() => {
       const menu = document.getElementById('floating-language')
@@ -442,6 +449,7 @@ app.whenReady().then(async () => {
     ['vi', '越南文', 'Bây giờ chúng ta bắt đầu.'],
     ['th', '泰文', 'เรามาเริ่มบทเรียนกันเลย'],
   ]) {
+    await choosePhoneLanguage(phone, code)
     await window.webContents.executeJavaScript(`(() => {
       const menu = document.getElementById('language')
       menu.value = ${JSON.stringify(code)}
@@ -466,7 +474,13 @@ app.whenReady().then(async () => {
   await waitFor(phone, "document.getElementById('listen-status').textContent === '正在翻譯'")
   const teacher = socket
   const otherPhone = await openPhone(phoneLink, 'mic-interpreter-other-phone-test')
-  await waitFor(otherPhone, "language === 'th'")
+  await waitFor(otherPhone, "state === 'choose-language'")
+  assert.equal(socket, teacher, 'Joining without a selection must not open another stream.')
+  teacher.emit('message', { data: JSON.stringify({
+    serverContent: { outputTranscription: { text: 'ยังไม่ได้เลือกภาษา', finished: true } },
+  }) })
+  await waitFor(overlay, "document.getElementById('target').textContent === 'ยังไม่ได้เลือกภาษา'")
+  assert(await otherPhone.webContents.executeJavaScript("!document.getElementById('captions').textContent && document.getElementById('listen').disabled"))
   await choosePhoneLanguage(phone, 'en')
   const english = socket
   assert.notEqual(english, teacher)

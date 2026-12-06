@@ -76,14 +76,13 @@ function startPhoneBroadcast(binary, notify, onSelectionChange) {
     }
   }
 
-  function listenerLanguage(listener) {
-    return listener.language || currentState.language
-  }
-
   function sendState(listener) {
-    const language = listenerLanguage(listener)
-    const state = language === currentState.language || ['waiting', 'error'].includes(currentState.state)
-      ? currentState.state : languageStates.get(language) || 'connecting'
+    const language = listener.language || ''
+    let state = 'choose-language'
+    if (language) {
+      state = language === currentState.language || ['waiting', 'error'].includes(currentState.state)
+        ? currentState.state : languageStates.get(language) || 'connecting'
+    }
     const payload = JSON.stringify({
       type: 'state', state, language, label: languages[language], selection: listener.selection ?? 0,
     })
@@ -103,7 +102,7 @@ function startPhoneBroadcast(binary, notify, onSelectionChange) {
         let request
         try { request = !binary && JSON.parse(data.toString()) } catch { /* Reject malformed requests. */ }
         if (request?.type !== 'choose-language' || typeof request.language !== 'string' ||
-            (request.language && !Object.hasOwn(languages, request.language)) ||
+            !Object.hasOwn(languages, request.language) ||
             !Number.isSafeInteger(request.selection) || request.selection <= (listener.selection ?? 0)) {
           listener.close(1008)
           return
@@ -172,14 +171,14 @@ function startPhoneBroadcast(binary, notify, onSelectionChange) {
 
   function broadcast(language, data) {
     for (const listener of listeners.clients) {
-      if (listenerLanguage(listener) === language) send(listener, data)
+      if (listener.language === language) send(listener, data)
     }
   }
 
   return {
     requestedLanguages() {
       return new Set([...listeners.clients].filter((listener) => listener.readyState === 1)
-        .map(listenerLanguage).filter(Boolean))
+        .map((listener) => listener.language).filter(Boolean))
     },
     setTranslation(update) {
       currentState = update
@@ -189,7 +188,7 @@ function startPhoneBroadcast(binary, notify, onSelectionChange) {
       if (state) languageStates.set(language, state)
       else languageStates.delete(language)
       for (const listener of listeners.clients) {
-        if (listenerLanguage(listener) === language) sendState(listener)
+        if (listener.language === language) sendState(listener)
       }
     },
     publishCaption(language, { type, text, end, id, original }) {
