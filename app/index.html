@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>麥克風即時翻譯</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>麥克風即時翻譯</h1>
+      <p id="status" role="status">等待開始</p>
+    </header>
+
+    <section class="settings" aria-label="翻譯設定">
+      <label class="field">麥克風來源
+        <select id="mic"><option value="">系統預設</option></select>
+      </label>
+      <label class="field">翻譯成
+        <select id="language"></select>
+      </label>
+      <div class="field key">
+        <div class="key-heading">
+          <label for="key">Gemini API 金鑰</label>
+          <label class="check"><input id="remember" type="checkbox" disabled> 記住 Gemini 金鑰</label>
+        </div>
+        <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="貼上 Gemini API 金鑰">
+        <span id="key-status" role="status"></span>
+      </div>
+      <label class="field terms">課堂用語（選填）
+        <textarea id="terms" rows="2" maxlength="500" placeholder="例如：SOIL 保留英文；形成性評量譯為 formative assessment"></textarea>
+      </label>
+      <div class="preferences">
+        <label class="check"><input id="fast" type="checkbox" aria-describedby="fast-help"> 中英快速字幕</label>
+        <p id="fast-help">華語辨識完成後才顯示暫稿。英文暫譯會另送文字翻譯。</p>
+        <label class="check polish-option" title="字幕先即時顯示，完成後另送 Gemini 潤飾，可能增加 API 用量。"><input id="polish" type="checkbox"> 潤飾繁中字幕</label>
+      </div>
+      <div class="actions">
+        <button id="start" type="button" disabled>開始翻譯</button>
+        <button id="stop" type="button" disabled>停止</button>
+      </div>
+    </section>
+
+    <section class="phone" aria-labelledby="phone-heading">
+      <h2 id="phone-heading">手機字幕與口譯</h2>
+      <canvas id="phone-qr" role="img" aria-label="手機字幕與口譯 QR Code" hidden></canvas>
+      <p id="phone-status" role="status">可在開講前先產生 QR Code。</p>
+      <div id="phone-share" hidden>
+        <button id="phone-copy" type="button">複製連結</button>
+        <input id="phone-link" aria-label="手機收聽連結" type="text" readonly hidden>
+      </div>
+      <button id="phone-toggle" type="button">開啟手機口譯</button>
+    </section>
+
+    <footer>音訊會傳送給 Google Gemini。</footer>
+  </main>
+</body>
+</html>

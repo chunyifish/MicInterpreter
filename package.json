@@ -1,0 +1,19 @@
+{
+  "name": "mic-interpreter",
+  "productName": "麥克風即時翻譯",
+  "version": "0.1.0",
+  "private": true,
+  "main": "app/main.cjs",
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "ws": "8.23.1"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "jsqr": "1.4.0"
+  }
+}
