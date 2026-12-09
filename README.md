@@ -8,7 +8,7 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 
 ## 使用
 
-1. 開啟 Windows 免安裝資料夾中的 `MicInterpreter.exe`。
+1. 從本專案的 [GitHub Releases](https://github.com/chunyifish/MicInterpreter/releases) 下載 `MicInterpreter-Windows-x64.zip`，解壓縮後雙擊 `MicInterpreter` 資料夾中的 `MicInterpreter.exe`（免安裝 Node.js 或其他工具；若 Windows SmartScreen 顯示未簽章提示，點「其他資訊 → 仍要執行」即可）。
 2. 輸入自己的 Gemini API 金鑰，選擇麥克風和目的語言。可在「課堂用語」填入人名、專有名詞與慣用譯法，提供 Gemini 翻譯參考。勾選「記住 Gemini 金鑰」並成功開始翻譯後，下次可將金鑰欄留空。取消勾選即可清除。
 3. 按「開始翻譯」。連線後設定視窗會縮到工作列，說話時螢幕下方只顯示所選語言的譯文，最多兩行。新一段開始時會清除上一段，沒有新字幕時約三秒後收起。滑鼠可以操作字幕下方的視窗。
 4. 設定與字幕右側選單都提供繁體中文、英文、日文、越南文、泰文五種選項，初始選擇是繁體中文。切換時字幕會短暫清空，麥克風保持收音，新的 Gemini 連線建立後會補送最近約兩秒的音訊。手機沿用同一條連結與學生自選的語言。教室電腦會保持靜音。
@@ -34,4 +34,4 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 - 若從原始碼啟動並使用手機字幕與口譯，請從 [Cloudflare 官方下載頁](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) 取得 Windows x64 版 `cloudflared.exe`，放在 `outputs/Windows-x64/resources/cloudflared.exe`。只使用 Windows 字幕時可省略。
 - `npm test` 驗證串流協定。
 - `npx electron test/smoke-electron.cjs` 預設以模擬麥克風、Gemini 和通道驗證桌面與手機操作。
-- 發行包使用 Electron 43.2.0 Windows x64 執行環境，並以 `app/` 和 `package.json` 組成 `resources/app.asar`。
+- 發行包使用 Electron 43.2.0 Windows x64 執行環境，並以 `app/` 和 `package.json` 組成 `resources/app.asar`。執行 `npm run pack` 可在本機產出免安裝資料夾 `outputs/Windows-x64/` 與壓縮檔 `outputs/MicInterpreter-Windows-x64.zip`（含 `cloudflared.exe` 與 `.sha256` 校驗檔）；推送 `v*` tag 或手動執行 Release workflow 會自動發布至 GitHub Releases。

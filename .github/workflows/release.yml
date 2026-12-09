@@ -1,0 +1,56 @@
+name: Release Windows Portable
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v0.1.0)'
+        required: true
+        default: 'v0.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Ensure Electron binary is downloaded
+        run: node node_modules/electron/install.js
+
+      - name: Run protocol tests
+        run: npm test
+
+      - name: Run Electron offline smoke test
+        run: npx electron test/smoke-electron.cjs
+
+      - name: Build Windows x64 portable ZIP
+        run: npm run pack
+
+      - name: Verify packaged app.asar with offline smoke test
+        shell: pwsh
+        run: |
+          $env:MIC_INTERPRETER_TEST_APP = (Resolve-Path outputs/Windows-x64/resources/app.asar).Path
+          npx electron test/smoke-electron.cjs
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: MicInterpreter ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            outputs/MicInterpreter-Windows-x64.zip
+            outputs/MicInterpreter-Windows-x64.zip.sha256
