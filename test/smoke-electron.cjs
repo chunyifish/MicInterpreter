@@ -24,6 +24,7 @@ const previewRequests = []
 const polishRequests = []
 const pendingPolish = new Map()
 const realTunnel = Boolean(process.env.MIC_INTERPRETER_TEST_PHONE)
+if (!realTunnel) process.env.MIC_INTERPRETER_SKIP_AUTH_DNS = '1'
 const tunnelOrigin = 'https://fixture.trycloudflare.com'
 let localPhoneOrigin
 if (!realTunnel) {
