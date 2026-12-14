@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一次使用，建立自己的雲端教室｜麥克風即時翻譯雲端版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193748;background:#f3f7f6;font:17px/1.8 "Microsoft JhengHei",sans-serif}main{max-width:850px;margin:3vw auto;background:white;padding:clamp(20px,6vw,64px);border-top:6px solid #08766d;overflow-wrap:anywhere}
+header{font-size:14px;letter-spacing:.12em;color:#08766d;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);margin:.25em 0;line-height:1.4}h2{font-size:23px;margin:1.6em 0 .5em;border-top:1px solid #cfdedc;padding-top:.8em}h3{font-size:18px;margin:1.4em 0 .4em;color:#096b62}p,ol,ul{margin:.5em 0}ol,ul{padding-left:1.55em}li{margin:.45em 0}li::marker,b,a{color:#00675e}a{text-underline-offset:4px}aside{background:#e8f6f1;padding:14px 18px;border-radius:6px;margin:1em 0}aside.warn{background:#fff3dc;color:#744007}code,pre{font: .92em/1.6 Consolas,monospace}code{background:#eef3f5;padding:.12em .24em}pre{background:#132f40;color:white;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}footer{border-top:1px solid #cfdedc;padding-top:16px;margin-top:36px;font-size:15px}
+@media print{body,main{background:white;font-size:10.5pt;margin:0;padding:0}main{border:0}h2,h3{break-after:avoid}li,aside,pre{break-inside:avoid}pre{font-size:9pt;color:black;background:white;border:1px solid #aaa}aside{border:1px solid #aaa}button{display:none}}
+figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}figcaption{margin-top:.45em;font-size:15px;line-height:1.6;color:#365561}figure a:focus-visible{display:block;outline:3px solid #08766d}@media print{figure img{max-height:14cm;object-fit:contain}.zoom{display:none}}
+.account{margin:1em auto 1.5em}.account a{display:block;position:relative;border:1px solid #cbdcd9;border-radius:9px}.account i{position:absolute;border:2px solid #d14a17;border-radius:6px;pointer-events:none}.account img{max-height:none} @media(max-width:520px){.account i{border-width:1px}} @media print{.account{width:80%}.account img{max-height:none}figcaption{font-size:10pt}}
+</style>
+<main><header>麥克風即時翻譯　／　雲端版　　02　·　WINDOWS</header><h1>第一次使用，建立自己的雲端教室</h1>
+<p>從同事收到程式後，先決定學生要怎麼看、怎麼聽。每位老師都能用自己的帳戶建立獨立教室，彼此開課時不會互相中斷。</p>
+<aside><b>只在電腦或投影幕顯示字幕</b>　完成<a href="#desktop">第 1 步</a>即可，只需自己的 Gemini API 金鑰。<br><b>學生要用手機掃碼看字幕、戴耳機聽譯音</b>　另做<a href="#cloud">第 2 至 4 步</a>。Cloudflare 設定只需做一次，可以請資訊人員陪同操作。</aside>
+<p>如果你已經有自己的教室，只是換電腦，請改看 <a href="01_自己的電腦換機.html">自己的電腦換機</a>。不要向分享程式的老師索取教師憑證、移轉檔或 API 金鑰。</p>
+<h2 id="desktop">1　開啟程式，先試電腦字幕</h2>
+<p>使用自己的 Windows 10／11 64 位元電腦。將收到的壓縮檔按右鍵「解壓縮全部」，確認 <code>Windows-x64-cloud</code> 內有 <code>MicInterpreterCloud.exe</code>、<code>resources</code>、<code>locales</code>、<code>transfer</code>、<code>guide-images</code> 和 <code>cloud-setup</code>。只拿到 exe 時，請索取完整資料夾。</p>
+<h3>登入 Google AI Studio，取得自己的 Gemini 金鑰</h3>
+<p>開啟 <a href="https://aistudio.google.com/api-keys">Google AI Studio 的 API Keys 頁面</a>，使用自己的 Google 帳戶登入。沒有 Google 帳戶時，可先<a href="https://accounts.google.com/signup">建立 Google 帳戶</a>。首次使用請依畫面閱讀條款，確認願意接受再繼續。若學校帳戶無法使用，請先詢問管理者。</p>
+<p>已有可用的 Gemini 金鑰，可直接跳到<a href="#paste-key">電腦設定</a>。要建立新金鑰時，請先確認專案可使用翻譯模型，並查閱<a href="https://ai.google.dev/gemini-api/docs/pricing">用量與費用</a>。</p>
+<figure class="account" style="max-width:722px"><a href="guide-images/ai-keys.jpg" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/ai-keys.jpg" alt="在左側選 API Keys，再按右上角的 Create API key。"><i aria-hidden="true" style="left:0.5%;top:75%;width:17%;height:23%"></i><i aria-hidden="true" style="left:85.3%;top:25%;width:13.6%;height:28%"></i></a><figcaption><b>圖 1</b>　在左側選 API Keys，再按右上角的 Create API key。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure class="account" style="max-width:506px"><a href="guide-images/ai-form.jpg" target="_blank" rel="noopener" aria-label="放大圖 2"><img src="guide-images/ai-form.jpg" alt="在 Name your key 填入好辨識的名稱，例如「課堂口譯」。展開 Choose an imported project，確認要使用的專案。"><i aria-hidden="true" style="left:2%;top:34%;width:96%;height:15%"></i><i aria-hidden="true" style="left:2%;top:62%;width:96%;height:15%"></i></a><figcaption><b>圖 2</b>　在 Name your key 填入好辨識的名稱，例如「課堂口譯」。展開 Choose an imported project，確認要使用的專案。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure class="account" style="max-width:506px"><a href="guide-images/ai-project.jpg" target="_blank" rel="noopener" aria-label="放大圖 3"><img src="guide-images/ai-project.jpg" alt="找不到專案時，選 Import project 匯入已有的專案，或選 Create project 建立新專案。已有合適專案就直接選用。"></a><figcaption><b>圖 3</b>　找不到專案時，選 Import project 匯入已有的專案，或選 Create project 建立新專案。已有合適專案就直接選用。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>選好後回到圖 2，核對專案與名稱，再按右下角的 <b>Create key</b>。複製新金鑰，貼到下一步的「Gemini API 金鑰」。請勿將金鑰截圖、投影或傳給其他人。<a href="https://ai.google.dev/gemini-api/docs/api-key">查看 Google 官方說明</a></p>
+<h3 id="paste-key">回到電腦設定翻譯</h3>
+<ol>
+<li>雙擊 <code>MicInterpreterCloud.exe</code>。在「麥克風來源」選擇收音裝置，「翻譯成」選英文，將自己的金鑰貼到「Gemini API 金鑰」。只在個人電腦勾選「記住 Gemini 金鑰」。</li>
+<li>確認可以傳送收音給 Google 後，按「開始翻譯」，允許麥克風權限，說「歡迎大家來上課」。螢幕下方應顯示英文譯文。設定視窗縮到工作列時，點程式圖示即可回到設定並停止翻譯。教室電腦保持靜音。</li></ol>
+<aside class="warn">若只想測試 QR Code，可以先略過 Gemini 和收音測試，直接設定雲端教室。Cloudflare 教師憑證負責開教室，Gemini 金鑰負責翻譯，兩者不能互換。</aside>
+<figure><a href="guide-images/desktop.png" target="_blank" rel="noopener" aria-label="放大圖 4"><img src="guide-images/desktop.png" alt="只使用投影字幕時，照圖中 1 到 4 操作即可。第 5 項要先完成下方的教室設定。"></a><figcaption><b>圖 4</b>　只使用投影字幕時，照圖中 1 到 4 操作即可。第 5 項要先完成下方的教室設定。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<h2 id="cloud">2　準備自己的 Cloudflare 帳戶</h2>
+<p>以下操作會把隨附的學生頁面與轉送程式部署到你的帳戶。請用自己的 Windows 帳戶執行，全程不必向他人傳送密碼或金鑰。</p>
+<h3>選擇註冊或登入</h3>
+<p>第一次使用請開啟 <a href="https://dash.cloudflare.com/sign-up">Cloudflare 註冊頁</a>。已有帳戶請<a href="#cf-login">跳到登入步驟</a>，不用再次註冊。</p>
+<figure class="account" style="max-width:480px"><a href="guide-images/cf-signup.jpg" target="_blank" rel="noopener" aria-label="放大圖 5"><img src="guide-images/cf-signup.jpg" alt="可選 Google、Apple 或 GitHub 繼續，也可以在下方填寫 Email 和 Password。擇一即可。"><i aria-hidden="true" style="left:6%;top:21%;width:89%;height:32%"></i><i aria-hidden="true" style="left:6%;top:58%;width:89%;height:30%"></i></a><figcaption><b>圖 5</b>　可選 Google、Apple 或 GitHub 繼續，也可以在下方填寫 Email 和 Password。擇一即可。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>用電子郵件註冊時，依畫面要求設定密碼。在共用電腦上，請取消勾選「Save email and login method on this device」。</p>
+<figure class="account" style="max-width:480px"><a href="guide-images/cf-confirm.jpg" target="_blank" rel="noopener" aria-label="放大圖 6"><img src="guide-images/cf-confirm.jpg" alt="依畫面完成真人驗證，閱讀條款並確認同意後，再按 Sign up。已有帳戶可按下方 Log in。"><i aria-hidden="true" style="left:6%;top:61%;width:89%;height:18%"></i></a><figcaption><b>圖 6</b>　依畫面完成真人驗證，閱讀條款並確認同意後，再按 Sign up。已有帳戶可按下方 Log in。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>到註冊信箱開啟 Cloudflare 寄來的驗證信，依信中指示驗證信箱。沒有收到時先檢查垃圾郵件。<a href="https://developers.cloudflare.com/fundamentals/account/create-account/">查看 Cloudflare 官方註冊說明</a></p>
+<h3 id="cf-login">登入後確認雲端教室的部署位置</h3>
+<p>開啟 <a href="https://dash.cloudflare.com/">Cloudflare 後台</a>。若已登入，可直接前往下方的 Workers &amp; Pages。</p>
+<figure class="account" style="max-width:420px"><a href="guide-images/cf-login.jpg" target="_blank" rel="noopener" aria-label="放大圖 7"><img src="guide-images/cf-login.jpg" alt="使用註冊時選的方式登入。例如原本用 Google 註冊，就按上方 Google。用電子郵件註冊則填寫帳號、密碼，再按 Sign in。"><i aria-hidden="true" style="left:7.5%;top:14%;width:29.5%;height:11%"></i><i aria-hidden="true" style="left:7.5%;top:87.5%;width:85%;height:12%"></i></a><figcaption><b>圖 7</b>　使用註冊時選的方式登入。例如原本用 Google 註冊，就按上方 Google。用電子郵件註冊則填寫帳號、密碼，再按 Sign in。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>登入後先選擇自己的帳戶。在左側展開 <b>Compute</b>，點選 <a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers &amp; Pages</a>。若已在這個頁面，直接看圖 9。</p>
+<figure class="account" style="max-width:290px"><a href="guide-images/cf-compute.jpg" target="_blank" rel="noopener" aria-label="放大圖 8"><img src="guide-images/cf-compute.jpg" alt="Cloudflare 左側導覽列，Compute 下方的 Workers &amp; Pages 選項。"><i aria-hidden="true" style="left:14%;top:55%;width:82%;height:44%"></i></a><figcaption><b>圖 8</b>　展開 Compute，選擇框中的項目。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure class="account" style="max-width:590px"><a href="guide-images/cf-workers.jpg" target="_blank" rel="noopener" aria-label="放大圖 9"><img src="guide-images/cf-workers.jpg" alt="Workers &amp; Pages 後台標題及 Search applications 搜尋框。"><i aria-hidden="true" style="left:1.5%;top:60%;width:56%;height:29%"></i></a><figcaption><b>圖 9</b>　在 Search applications 輸入 <code>mic-interpreter-cloud</code>，右邊的篩選器維持 Show all。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>若清單為空或沒有完全同名的服務，確認帳戶正確後就可以往下做。這份教學會用 PowerShell 部署，不必按右上角的 <b>Create application</b>。</p>
+<aside class="warn"><b>若找到同名服務，請先停下。</b>再次部署或重設金鑰可能影響原有教室。若只是換電腦，請改看<a href="01_自己的電腦換機.html">自己的電腦換機</a>。</aside>
+<p>此版本支援 <a href="https://developers.cloudflare.com/durable-objects/platform/pricing/">免費方案的 SQLite 型 Durable Objects</a>，仍有用量限制。如果畫面要求升級或付費，先停下核對。</p>
+<h3>準備部署工具</h3>
+<ol>
+<li>從 <a href="https://nodejs.org/en/download">Node.js 官網</a>安裝 Windows x64 的 Node.js 24（含 npm）。只有負責部署的電腦需要此工具。</li>
+<li>把整個 <code>cloud-setup</code> 複製到自己電腦的「文件」資料夾，保留裡面的 <code>app</code> 和 <code>cloud</code>。打開副本中的 <b>cloud</b>，看到 <code>wrangler.jsonc</code> 和 <code>worker.js</code> 後，在檔案總管上方的網址列輸入 <code>powershell</code> 並按 Enter。</li></ol>
+<h3>檢查環境、安裝部署工具並登入</h3>
+<p>以下每次複製一行，貼到同一個 PowerShell 視窗，按 Enter，等執行完再繼續。若出現錯誤，先停下處理。</p>
+<pre>node -v
+npm.cmd ci
+.\node_modules\.bin\wrangler.cmd login
+.\node_modules\.bin\wrangler.cmd whoami</pre>
+<p>第一行應顯示 v24 開頭的版本。登入時依瀏覽器提示授權。最後一行要顯示自己的帳戶。如果列出多個帳戶，先請資訊人員協助確認目標，避免部署到錯誤帳戶。</p>
+<h2>3　部署教室，建立教師憑證</h2>
+<h3>先預檢，再正式部署</h3>
+<pre>.\node_modules\.bin\wrangler.cmd deploy --dry-run</pre>
+<figure><a href="guide-images/preview.png" target="_blank" rel="noopener" aria-label="放大圖 10"><img src="guide-images/preview.png" alt="PowerShell 預檢結果的下半部。檔案大小與版本可能不同，請核對框中的兩行服務及預檢結束訊息。"></a><figcaption><b>圖 10</b>　PowerShell 預檢結果的下半部。檔案大小與版本可能不同，請核對框中的兩行服務及預檢結束訊息。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>預檢應列出 <code>ROOM</code>（Durable Object）和 <code>ASSETS</code>。核對無誤後，再執行下一行。若首次使用要求建立 workers.dev 子網域，依畫面選擇自己的名稱。</p>
+<pre>.\node_modules\.bin\wrangler.cmd deploy</pre>
+<p>成功後記下以 <code>https://mic-interpreter-cloud.</code> 開頭、以 <code>.workers.dev</code> 結尾的完整網址。不要使用別人的網址。這個首頁網址不含入場資訊，學生稍後要掃程式顯示的 QR Code。</p>
+<h3>只在首次設定時執行一次</h3>
+<p>保持剛才的 PowerShell 視窗開啟。下方整段一次複製貼上，按 Enter。看到「貼上剛部署的 https 網址」時，貼上上一步的網址再按 Enter。</p>
+<p>這段指令會產生隨機教師金鑰，寫入剛部署的 Worker 的 <code>HOST_KEY</code>，並用目前 Windows 帳戶加密保存在本機。它不會要求你貼上 Gemini 金鑰。若已有本機憑證會停止。</p>
+<pre>&amp; {
+    $ErrorActionPreference = 'Stop'
+    $dir = Join-Path $env:LOCALAPPDATA 'MicInterpreterCloud'
+    $file = Join-Path $dir 'teacher.dpapi'
+    if (Test-Path -LiteralPath $file) { throw '已有憑證，請先確認原教室，不要重設。' }
+    $url = (Read-Host '貼上剛部署的 https 網址').Trim().TrimEnd('/')
+    if ($url -cnotmatch '^https://mic-interpreter-cloud\.[a-z0-9-]+\.workers\.dev$') {
+        throw '請檢查網址，必須是剛部署的 workers.dev 網址。'
+    }
+    $bytes = New-Object byte[] 32
+    [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($bytes)
+    $key = [BitConverter]::ToString($bytes).Replace('-','').ToLowerInvariant()
+    $json = @{origin=$url;key=$key} | ConvertTo-Json -Compress
+    $secure = ConvertTo-SecureString $json -AsPlainText -Force
+    $encrypted = ConvertFrom-SecureString $secure
+    [void][IO.Directory]::CreateDirectory($dir)
+    $key | .\node_modules\.bin\wrangler.cmd secret put HOST_KEY
+    if ($LASTEXITCODE -ne 0) { throw '雲端設定失敗，尚未寫入本機。' }
+    $out = [IO.File]::Open($file, 'CreateNew', 'Write')
+    try {
+        $data = [Text.Encoding]::ASCII.GetBytes($encrypted)
+        $out.Write($data, 0, $data.Length)
+    } finally { $out.Dispose() }
+    Write-Host '教師憑證設定完成'
+}</pre>
+<aside><b>網址輸入範例</b><br><code>https://mic-interpreter-cloud.你的子網域.workers.dev</code><br>請複製正式部署後顯示的完整網址。上方「你的子網域」只是位置提示，請勿直接照貼。</aside>
+<p>看到「教師憑證設定完成」後關閉 PowerShell。若失敗，請保留錯誤訊息並遮住帳戶資訊，請資訊人員確認設定。不要把金鑰、憑證或課堂連結貼到群組。</p>
+<h2>4　第一次開課，先用自己的手機試聽</h2>
+<ol><li>開啟 <code>MicInterpreterCloud.exe</code>，按「開啟手機口譯」。即使還沒開始翻譯，也應出現 QR Code。</li>
+<li>用手機掃碼，選「字幕與口譯語言」，看到「等待老師開講」代表已連入。戴好耳機，按「開始收聽」，保持網頁開啟。</li>
+<li>電腦按「開始翻譯」，說一句測試語句。核對手機有譯文及譯音。不同語言可能增加 Gemini 用量。</li>
+<li>用完按「停止」或「關閉手機口譯」。每次新開教室請重新分享當次 QR Code，僅提供給當堂學生。日後上課直接做第 4 步即可。</li></ol>
+<aside><b>建議首次成功後就備份。</b> 使用「匯出教師憑證.bat」，按照<a href="01_自己的電腦換機.html">換機說明</a>保管加密檔。若日後更換電腦，即可沿用原教室。</aside>
+<figure><a href="guide-images/listen.png" target="_blank" rel="noopener" aria-label="放大圖 11"><img src="guide-images/listen.png" alt="老師開啟手機口譯後，學生掃碼選語言，戴耳機按「開始收聽」。圖中為模擬教室，請掃當堂電腦顯示的 QR Code。"></a><figcaption><b>圖 11</b>　老師開啟手機口譯後，學生掃碼選語言，戴耳機按「開始收聽」。圖中為模擬教室，請掃當堂電腦顯示的 QR Code。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<h2>卡在哪一步？</h2>
+<p><b>顯示尚未設定雲端教室</b>　確認第 3 步有成功訊息，且現在登入的 Windows 帳戶與設定時相同。</p>
+<p><b>有電腦字幕，卻沒有 QR Code</b>　若顯示驗證失敗，請檢查教師憑證與部署帳戶。若顯示連線失敗，試用手機熱點，請校方確認是否允許該 workers.dev 網址及 WSS 443。</p>
+<p><b>手機能加入但沒有聲音</b>　確認老師已開始翻譯、手機已選語言並按「開始收聽」，再檢查耳機和媒體音量。若連電腦字幕都沒有，先回第 1 步檢查麥克風、API 金鑰、模型權限與額度。</p>
+<p>官方參考　<a href="https://developers.cloudflare.com/workers/get-started/guide/">Workers 部署</a>　<a href="https://developers.cloudflare.com/workers/configuration/secrets/">Worker 金鑰設定</a>　<a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API 金鑰</a></p>
+<footer>2026 年 12 月 14 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main></html>

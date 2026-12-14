@@ -2,10 +2,9 @@ const { createHash } = require('node:crypto')
 const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
 const path = require('node:path')
-const asar = require('@electron/asar')
 
 const CLOUDFLARED_URL = 'https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe'
-const FORBIDDEN_PATTERNS = [/\.dpapi$/i, /^\.env($|\.)/i, /\.log$/i]
+const FORBIDDEN_PATTERNS = [/\.dpapi($|\.)/i, /\.micteacher$/i, /^\.env($|\.)/i, /\.log$/i]
 
 const root = path.resolve(__dirname, '..')
 const outputsDir = path.join(root, 'outputs')
@@ -110,6 +109,7 @@ function createZipArchive() {
 }
 
 async function main() {
+  const asar = require('@electron/asar')
   if (process.platform !== 'win32') {
     throw new Error('scripts/pack-win.cjs must be run on Windows x64.')
   }
@@ -167,7 +167,11 @@ async function main() {
   console.log(`ZIP SHA256:      ${zipHash}`)
 }
 
-main().catch((error) => {
-  console.error(error)
-  process.exit(1)
-})
+module.exports = { stageProductionDependencies, assertCleanTree }
+
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(error)
+    process.exit(1)
+  })
+}

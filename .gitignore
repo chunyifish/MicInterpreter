@@ -4,4 +4,6 @@
 /.env
 /.env.*
 *.dpapi
+*.dpapi.*
+*.micteacher
 *.log

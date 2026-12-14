@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>把自己的雲端教室移到新電腦｜麥克風即時翻譯雲端版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#193748;background:#f3f7f6;font:17px/1.8 "Microsoft JhengHei",sans-serif}main{max-width:850px;margin:3vw auto;background:white;padding:clamp(20px,6vw,64px);border-top:6px solid #08766d;overflow-wrap:anywhere}
+header{font-size:14px;letter-spacing:.12em;color:#08766d;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);margin:.25em 0;line-height:1.4}h2{font-size:23px;margin:1.6em 0 .5em;border-top:1px solid #cfdedc;padding-top:.8em}h3{font-size:18px;margin:1.4em 0 .4em;color:#096b62}p,ol,ul{margin:.5em 0}ol,ul{padding-left:1.55em}li{margin:.45em 0}li::marker,b,a{color:#00675e}a{text-underline-offset:4px}aside{background:#e8f6f1;padding:14px 18px;border-radius:6px;margin:1em 0}aside.warn{background:#fff3dc;color:#744007}code,pre{font: .92em/1.6 Consolas,monospace}code{background:#eef3f5;padding:.12em .24em}pre{background:#132f40;color:white;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}footer{border-top:1px solid #cfdedc;padding-top:16px;margin-top:36px;font-size:15px}
+@media print{body,main{background:white;font-size:10.5pt;margin:0;padding:0}main{border:0}h2,h3{break-after:avoid}li,aside,pre{break-inside:avoid}pre{font-size:9pt;color:black;background:white;border:1px solid #aaa}aside{border:1px solid #aaa}button{display:none}}
+figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;height:auto;border-radius:8px;cursor:zoom-in}figcaption{margin-top:.45em;font-size:15px;line-height:1.6;color:#365561}figure a:focus-visible{display:block;outline:3px solid #08766d}@media print{figure img{max-height:14cm;object-fit:contain}.zoom{display:none}}
+</style>
+<main><header>麥克風即時翻譯　／　雲端版　　01　·　WINDOWS</header><h1>把自己的雲端教室移到新電腦</h1>
+<p>如果你在原電腦已經能開啟手機口譯，想改用自己的另一台 Windows 電腦，照這份做即可。原電腦仍能使用，兩台可以輪流開課。</p>
+<aside><b>你要帶走兩樣東西</b><br>完整的 <code>Windows-x64-cloud</code> 資料夾，以及另外匯出的 <code>.micteacher</code> 加密檔。移轉密碼請分開保管。新電腦不需要安裝 Node.js 或登入 Cloudflare。</aside>
+<p>如果你拿到的是其他老師分享的程式，請改看 <a href="02_其他老師首次安裝.html">其他老師首次安裝</a>，建立自己的教室。</p>
+<h2>1　原電腦｜匯出教師憑證</h2>
+<ol><li>登入平常開課使用的 Windows 帳戶。打開 <code>Windows-x64-cloud</code> 資料夾，雙擊 <b>匯出教師憑證.bat</b>。</li>
+<li>選擇你自己的隨身碟或私人資料夾。保留預設檔名，例如 <code>雲端教室-20261214-093000.micteacher</code>。請存放在程式資料夾外，避免日後連同程式分享出去。</li>
+<li>回到命令視窗，設定至少 12 個字元的獨立長密碼，按 Enter，再輸入一次並按 Enter。請勿使用 Gemini 金鑰當密碼。</li>
+<li>看到「已匯出至」後，核對該位置確實出現移轉檔。把整個程式資料夾和移轉檔帶到新電腦。請保留原電腦的設定，直到新電腦驗證成功。</li></ol>
+<figure><a href="guide-images/save.png" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/save.png" alt="雙擊「匯出教師憑證.bat」後，在儲存視窗確認檔名。Windows 可能會隱藏 .micteacher 副檔名。"></a><figcaption><b>圖 1</b>　雙擊「匯出教師憑證.bat」後，在儲存視窗確認檔名。Windows 可能會隱藏 .micteacher 副檔名。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure><a href="guide-images/export-password.png" target="_blank" rel="noopener" aria-label="放大圖 2"><img src="guide-images/export-password.png" alt="存檔後回到命令視窗。兩次輸入的移轉密碼必須相同。"></a><figcaption><b>圖 2</b>　存檔後回到命令視窗。兩次輸入的移轉密碼必須相同。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<h2>2　新電腦｜匯入到自己的帳戶</h2>
+<ol><li>登入日後要開課的 Windows 帳戶，將整個資料夾複製到電腦。若收到 ZIP，先按右鍵選「解壓縮全部」。</li>
+<li>打開程式資料夾，雙擊 <b>匯入教師憑證.bat</b>，選取剛才的 <code>.micteacher</code>，輸入移轉密碼並按 Enter。</li>
+<li>核對顯示的教室網址。看到「已匯入」或「本機已有相同教師憑證」就能進行下一步。若提示已有不同憑證，按 Enter 可取消。只有確定要備份並替換時才輸入大寫 <code>YES</code>。</li></ol>
+<figure><a href="guide-images/open.png" target="_blank" rel="noopener" aria-label="放大圖 3"><img src="guide-images/open.png" alt="雙擊「匯入教師憑證.bat」後，選取原電腦匯出的檔案。"></a><figcaption><b>圖 3</b>　雙擊「匯入教師憑證.bat」後，選取原電腦匯出的檔案。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure><a href="guide-images/import-password.png" target="_blank" rel="noopener" aria-label="放大圖 4"><img src="guide-images/import-password.png" alt="輸入原電腦設定的移轉密碼。看到「已匯入」後再測試連線。"></a><figcaption><b>圖 4</b>　輸入原電腦設定的移轉密碼。看到「已匯入」後再測試連線。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<aside class="warn">匯入會讓新電腦取得同一間教室的教師權限，不能單獨撤銷某一台。請勿匯入學校公用電腦，也不要將移轉檔交給其他老師。直接複製 <code>teacher.dpapi</code> 無法完成換機。</aside>
+<h2>3　用手機確認移轉成功</h2>
+<ol><li>先在原電腦按「關閉手機口譯」。同一間教室若同時開課，後開的電腦會中斷前一場。</li>
+<li>在新電腦開啟 <code>MicInterpreterCloud.exe</code>，先按<b>開啟手機口譯</b>。這一步不需要 Gemini 金鑰。</li>
+<li>用自己的手機掃描新 QR Code，選擇語言。看到「等待老師開講」代表手機已加入。每次重開教室都要使用新的 QR Code。</li>
+<li>移轉檔不含 Gemini 金鑰。要試翻譯時，另行輸入自己的金鑰、選擇麥克風和翻譯語言，再按「開始翻譯」。手機戴耳機按「開始收聽」。試說一句不含個資的話，確認字幕和譯音。開始翻譯會傳送收音給 Google，並可能產生費用。</li>
+<li>測試結束後停止翻譯並確認教室已關閉。清除隨身碟上不再需要的移轉副本。</li></ol>
+<figure><a href="guide-images/listen.png" target="_blank" rel="noopener" aria-label="放大圖 5"><img src="guide-images/listen.png" alt="老師開啟手機口譯後，學生掃碼選語言，戴耳機按「開始收聽」。圖中為模擬教室，請掃當堂電腦顯示的 QR Code。"></a><figcaption><b>圖 5</b>　老師開啟手機口譯後，學生掃碼選語言，戴耳機按「開始收聽」。圖中為模擬教室，請掃當堂電腦顯示的 QR Code。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<h2>遇到問題時</h2>
+<p><b>找不到教師憑證</b>　請回到原電腦，確認 Windows 登入帳戶與平常開課時相同。</p>
+<p><b>密碼錯誤、檔案損壞或忘記密碼</b>　確認輸入法和大小寫。若原電腦仍可使用，重新匯出到新檔名。若原電腦與可用備份都已遺失，請由自己的 Cloudflare 管理者重設教師金鑰，並同步更新所有使用中的電腦。</p>
+<p><b>匯入成功但沒有 QR Code</b>　若顯示驗證失敗，檢查是否使用最新移轉檔。若顯示連線失敗，改用手機熱點重試，或請校方確認是否允許該教室網址的 WSS 443 連線。</p>
+<footer>2026 年 12 月 14 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main></html>

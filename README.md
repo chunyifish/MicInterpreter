@@ -6,11 +6,24 @@
 
 Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能在螢幕下方看該語言的浮動字幕。
 
+## 下載 Windows 版
+
+| 版本 | 解壓縮後開啟 | 手機口譯連線方式 |
+| --- | --- | --- |
+| [本機版 v0.1.0](https://github.com/chunyifish/MicInterpreter/releases/download/v0.1.0/MicInterpreter-Windows-x64.zip) | `MicInterpreter.exe` | 程式建立臨時通道，不必自行部署 |
+| [雲端版 cloud-v0.1.0](https://github.com/chunyifish/MicInterpreter/releases/download/cloud-v0.1.0/MicInterpreter-Cloud-Windows-x64.zip) | `MicInterpreterCloud.exe` | 教師自行部署 Cloudflare Workers 與 Durable Objects，透過 WSS 443 轉送 |
+
+兩版都需自備 Gemini API 金鑰，使用翻譯可能產生費用。若校園網路限制臨時通道，可試用雲端版，仍需校方允許連線至該 workers.dev 網址。請完整解壓縮，保留所有子資料夾。
+
+**雲端版首次使用**請用瀏覽器開啟壓縮包裡的 `02_其他老師首次安裝.html`，內含 11 張圖解和部署指令。只用電腦字幕時可略過 Cloudflare 設定。已有自己教室的老師換電腦時請看 `01_自己的電腦換機.html`。請勿分享教師移轉檔、密碼或 API 金鑰。
+
+[雲端版說明與建置方式](cloud/README.md) · [發行檔與 SHA-256 校驗值](https://github.com/chunyifish/MicInterpreter/releases)
+
 ## 操作圖卡
 
 可下載[五張 PNG 操作圖卡](docs/usage-cards/)。涵蓋老師設定、開啟翻譯、分享手機連結、學生自選語言，以及停止與重連。圖中的 QR Code 為示意。
 
-## 使用
+## 本機版使用
 
 1. 從本專案的 [GitHub Releases](https://github.com/chunyifish/MicInterpreter/releases) 下載 `MicInterpreter-Windows-x64.zip`，解壓縮後雙擊 `MicInterpreter` 資料夾中的 `MicInterpreter.exe`（免安裝 Node.js 或其他工具；若 Windows SmartScreen 顯示未簽章提示，點「其他資訊 → 仍要執行」即可）。
 2. 輸入自己的 Gemini API 金鑰，選擇麥克風和目的語言。可在「課堂用語」填入人名、專有名詞與慣用譯法，提供 Gemini 翻譯參考。勾選「記住 Gemini 金鑰」並成功開始翻譯後，下次可將金鑰欄留空。取消勾選即可清除。
