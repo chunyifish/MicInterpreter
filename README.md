@@ -15,7 +15,7 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 
 兩版都需自備 Gemini API 金鑰，使用翻譯可能產生費用。若校園網路限制臨時通道，可試用雲端版，仍需校方允許連線至該 workers.dev 網址。請完整解壓縮，保留所有子資料夾。
 
-**雲端版首次使用**請用瀏覽器開啟壓縮包裡的 `02_其他老師首次安裝.html`，內含 11 張圖解和部署指令。只用電腦字幕時可略過 Cloudflare 設定。已有自己教室的老師換電腦時請看 `01_自己的電腦換機.html`。請勿分享教師移轉檔、密碼或 API 金鑰。
+**雲端版首次使用**請開啟 `MicInterpreterCloud.exe`，點右側「首次使用？一鍵建立我的雲端教室」精靈（免裝 Node.js、免開 PowerShell），或用瀏覽器開啟壓縮包裡的 `02_其他老師首次安裝.html`（內含完整圖解）。只用電腦字幕時可略過 Cloudflare 設定。已有自己教室的老師換電腦時直接輸入教室網址與教師密碼即可（詳見 `01_自己的電腦換機.html`）。請勿分享教師密碼、API Token 或 Gemini 金鑰。
 
 [雲端版說明與建置方式](cloud/README.md) · [發行檔與 SHA-256 校驗值](https://github.com/chunyifish/MicInterpreter/releases)
 
