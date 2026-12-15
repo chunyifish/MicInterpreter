@@ -12,7 +12,22 @@ import WebSocket from 'ws'
 const folder = mkdtempSync('dist/qa-')
 extractAll('../outputs/Windows-x64-cloud/resources/app.asar', folder)
 const { connectRoom } = createRequire(import.meta.url)(resolve(folder, 'app/relay.cjs'))
+const { normalizeOrigin, validateKey } = createRequire(import.meta.url)(resolve(folder, 'app/cloud-store.cjs'))
 const remote = process.argv.includes('--remote')
+
+test('cloud credential validation', () => {
+  assert.equal(normalizeOrigin('https://my-room.user.workers.dev/'), 'https://my-room.user.workers.dev')
+  assert.equal(normalizeOrigin('my-room.user.workers.dev/#secret'), 'https://my-room.user.workers.dev')
+  assert.equal(normalizeOrigin('https://class.example.edu.tw/path'), 'https://class.example.edu.tw')
+  assert.equal(normalizeOrigin('http://insecure.workers.dev'), '')
+  assert.equal(normalizeOrigin('https://user:pass@my-room.workers.dev'), '')
+  assert.equal(normalizeOrigin('not a url'), '')
+  assert.equal(validateKey('MyClass-2026!'), 'MyClass-2026!')
+  assert.equal(validateKey('a'.repeat(64)), 'a'.repeat(64))
+  assert.equal(validateKey('short'), '')
+  assert.equal(validateKey('has space 1234'), '')
+  assert.equal(validateKey('中文密碼123456'), '')
+})
 async function until(check) {
   for (let i = 0; i < 160; i++) {
     if (check()) return

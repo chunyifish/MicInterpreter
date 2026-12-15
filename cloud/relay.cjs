@@ -62,7 +62,7 @@ function connectRoom({ origin, key }, notify, changed) {
       notify({ state: 'ready', url: origin + '/#' + room })
     })
     ws.on('error', error => {
-      if (!stopped && error.message.includes('403')) fail('雲端教室驗證失敗，請重新設定教師端。')
+      if (!stopped && error.message.includes('403')) fail('雲端教室驗證失敗，請確認教室網址與教師密碼是否正確。')
     })
     ws.on('close', code => {
       clearInterval(heartbeat)
