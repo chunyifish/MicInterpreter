@@ -53,4 +53,20 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 <p>請勿將 <code>.micteacher</code> 檔放入分享給他人的程式資料夾，也請勿匯入公用電腦。</p>
 </details>
 
-<footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main></html>
+<footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main>
+<script>
+const rawBase = 'https://raw.githubusercontent.com/chunyifish/MicInterpreter/main/cloud/';
+for (const img of document.querySelectorAll('img[src^="guide-images/"]')) {
+  const fix = () => {
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    const rel = img.getAttribute('src');
+    img.src = rawBase + rel;
+    const link = img.closest('a');
+    if (link && link.getAttribute('href') === rel) link.href = rawBase + rel;
+  };
+  img.addEventListener('error', fix);
+  if (img.complete && img.naturalWidth === 0) fix();
+}
+</script>
+</html>

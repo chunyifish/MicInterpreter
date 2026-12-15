@@ -110,4 +110,20 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 <p><b>有電腦字幕，卻連不上雲端教室</b>　可能是校園網路封鎖 <code>workers.dev</code> 或 WSS 443，可先切換手機熱點測試。</p>
 <p><b>手機能加入但沒有聲音</b>　確認老師已按「開始翻譯」、手機已選語言並按「開始收聽」，再檢查耳機與手機媒體音量。</p>
 <p>官方參考　<a href="https://dash.cloudflare.com/profile/api-tokens">Cloudflare API Tokens</a>　·　<a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API 金鑰</a>　·　<a href="README.md">開發與進階說明</a></p>
-<footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main></html>
+<footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main>
+<script>
+const rawBase = 'https://raw.githubusercontent.com/chunyifish/MicInterpreter/main/cloud/';
+for (const img of document.querySelectorAll('img[src^="guide-images/"]')) {
+  const fix = () => {
+    if (img.dataset.fallback) return;
+    img.dataset.fallback = '1';
+    const rel = img.getAttribute('src');
+    img.src = rawBase + rel;
+    const link = img.closest('a');
+    if (link && link.getAttribute('href') === rel) link.href = rawBase + rel;
+  };
+  img.addEventListener('error', fix);
+  if (img.complete && img.naturalWidth === 0) fix();
+}
+</script>
+</html>

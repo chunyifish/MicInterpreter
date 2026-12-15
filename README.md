@@ -19,8 +19,8 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 
 ### 雲端版怎麼開始（首次約 2 分鐘，之後秒開）
 1. 下載並解壓縮 [MicInterpreter-Cloud-Windows-x64.zip](https://github.com/chunyifish/MicInterpreter/releases/download/cloud-v0.1.0/MicInterpreter-Cloud-Windows-x64.zip)，打開 `MicInterpreterCloud.exe`。
-2. **首次建立教室**：點右側最下方「**首次使用？一鍵建立我的雲端教室**」，依精靈開啟免費 Cloudflare 產生一次性 API Token、設定一組自訂教師密碼，按一鍵建立即可完成（免裝 Node.js、免開 PowerShell；完整 16 張圖解請用瀏覽器開啟壓縮包裡的 `02_其他老師首次安裝.html`）。只用電腦字幕時可略過 Cloudflare 設定。
-3. **換到另一台電腦**：直接在新電腦打開 `MicInterpreterCloud.exe`，右側填入你的**教室網址**與**教師密碼**就能開課（詳見 `01_自己的電腦換機.html`）。請勿分享教師密碼、API Token 或 Gemini 金鑰。
+2. **首次建立教室**：點右側最下方「**首次使用？一鍵建立我的雲端教室**」，依精靈開啟免費 Cloudflare 產生一次性 API Token、設定一組自訂教師密碼，按一鍵建立即可完成（免裝 Node.js、免開 PowerShell；線上圖解請看 [02 其他老師首次安裝（16 張圖解）](cloud/02_其他老師首次安裝.md)，離線版亦隨附於壓縮包內的 `02_其他老師首次安裝.html`）。只用電腦字幕時可略過 Cloudflare 設定。
+3. **換到另一台電腦**：直接在新電腦打開 `MicInterpreterCloud.exe`，右側填入你的**教室網址**與**教師密碼**就能開課（線上圖解請看 [01 自己的電腦換機](cloud/01_自己的電腦換機.md)，離線版位於 `01_自己的電腦換機.html`）。請勿分享教師密碼、API Token 或 Gemini 金鑰。
 
 [雲端版詳細說明](cloud/README.md) · [所有發行檔與 SHA-256 校驗值](https://github.com/chunyifish/MicInterpreter/releases)
 
